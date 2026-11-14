@@ -1,6 +1,7 @@
 from fractions import Fraction
 
 class FatoracaoLU:
+    # Sistema S1: resolver Ax = b pela fatoracao A = L * U.
 
     def __init__(self, A1, b1):
 
@@ -11,6 +12,7 @@ class FatoracaoLU:
 
         n = len(self.A1)
 
+        # U comeca como copia de A1; L comeca nula e tera diagonal 1.
         U = [[Fraction(valor) for valor in linha] for linha in self.A1]
 
         L = [[Fraction(0) for j in range(n)]
@@ -24,6 +26,8 @@ class FatoracaoLU:
         for linha in L:
             print([str(valor) for valor in linha])
 
+        # Em cada coluna, o multiplicador m_ik fica na matriz L.
+        # A mesma operacao de eliminacao de Gauss produz a matriz U.
         pivo = U[0][0]
 
         print("primeiro pivo:", pivo)
@@ -154,6 +158,7 @@ class FatoracaoLU:
         for linha in L:
             print([str(valor) for valor in linha])
 
+        # L * y = b1 (substituicao progressiva)
         print("substituicao progressiva")
 
         y = [Fraction(0) for i in range(n)]
@@ -173,6 +178,7 @@ class FatoracaoLU:
 
         print([str(valor) for valor in y])
 
+        # U * x = y (substituicao regressiva)
         print("substituicao regressiva")
 
         x = [Fraction(0) for i in range(n)]
