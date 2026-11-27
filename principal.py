@@ -12,7 +12,27 @@ b1 = leitor.ler_vetor("b1.txt")
 A2 = leitor.ler_matriz("A2.txt")
 b2 = leitor.ler_vetor("b2.txt")
 
-epsilon = 0.0001
+epsilon = float(input("Informe a precisao: "))
+
+if not 0 < epsilon < float("inf"):
+    raise ValueError("A precisao deve ser positiva e finita.")
+
+if len(A1) < 2 or len(A2) < 2:
+    raise ValueError("Sao necessarios pelo menos dois pontos.")
+
+if len(A1) != len(A2):
+    raise ValueError("As matrizes devem ter a mesma dimensao.")
+
+if len(A1) != len(b1) or len(A2) != len(b2):
+    raise ValueError("Dimensoes dos vetores incorretas.")
+
+for linha in A1:
+    if len(linha) != len(A1):
+        raise ValueError("A matriz A1 deve ser quadrada.")
+
+for linha in A2:
+    if len(linha) != len(A2):
+        raise ValueError("A matriz A2 deve ser quadrada.")
 
 print("matriz A1:")
 
@@ -91,5 +111,20 @@ print(
     "Poluicao estimada na cidade:",
     round(poluicao_centro, 4)
 )
+
+print("\nPONTOS AMOSTRAIS ORDENADOS:")
+
+pontos = []
+
+for i in range(n):
+    pontos.append((float(x[i]), p[i]))
+
+pontos.sort()
+
+for i in range(n):
+    print(
+        "Posicao:", pontos[i][0],
+        "Poluicao:", round(pontos[i][1], 6)
+    )
 
 print("simulacao concluida")

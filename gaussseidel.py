@@ -113,7 +113,10 @@ class GaussSeidel:
                 print("precisao atingida")
                 break
         else:
-            print("limite de iteracoes atingido")
+            raise ValueError(
+                "Limite de iteracoes atingido "
+                "sem alcancar a precisao exigida."
+            )
 
         print("solucao aproximada:")
         print([round(valor, 6) for valor in p])

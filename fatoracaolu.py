@@ -26,127 +26,43 @@ class FatoracaoLU:
         for linha in L:
             print([str(valor) for valor in linha])
 
-        # Em cada coluna, o multiplicador m_ik fica na matriz L.
-        # A mesma operacao de eliminacao de Gauss produz a matriz U.
-        pivo = U[0][0]
+        
+        # Eliminacao de Gauss e montagem da matriz L
 
-        print("primeiro pivo:", pivo)
+        for k in range(n - 1):
 
-        if pivo == 0:
-            raise ValueError("Pivo zero.")
+            pivo = U[k][k]
 
-        for i in range(1, n):
+            print("Pivo", k + 1, "=", pivo)
 
-            multiplicador = U[i][0] / pivo
+            if pivo == 0:
+                raise ValueError("Pivo zero.")
 
-            L[i][0] = multiplicador
+            for i in range(k + 1, n):
 
-            print("multiplicador m:", i + 1, "1=", multiplicador)
+                multiplicador = U[i][k] / pivo
 
-            for j in range(n):
-                U[i][j] = U[i][j] - multiplicador * U[0][j]
+                L[i][k] = multiplicador
 
-            print("Linha", i + 1, "atualizada:")
-            print([str(valor) for valor in U[i]])
+                print("Multiplicador m:",
+                      i + 1, k + 1, "=", multiplicador)
 
-        print("matriz U primeiro pivo:")
+                for j in range(k, n):
 
-        for linha in U:
-            print([str(valor) for valor in linha])
+                    U[i][j] = U[i][j] - multiplicador * U[k][j]
 
-        print("matriz L primeiro pivo:")
+                print("Linha", i + 1, "atualizada:")
+                print([str(valor) for valor in U[i]])
 
-        for linha in L:
-            print([str(valor) for valor in linha])
+            print("Matriz U apos o pivo", k + 1)
 
-        print("segundo pivo")
+            for linha in U:
+                print([str(valor) for valor in linha])
 
-        pivo = U[1][1]
+            print("Matriz L apos o pivo", k + 1)
 
-        print("segundo pivo:", pivo)
-
-        if pivo == 0:
-            raise ValueError("Pivo zero.")
-
-        for i in range(2, n):
-
-            multiplicador = U[i][1] / pivo
-
-            L[i][1] = multiplicador
-
-            print("multiplicador:", i + 1, "2=", multiplicador)
-
-            for j in range(1, n):
-                U[i][j] = U[i][j] - multiplicador * U[1][j]
-
-            print("Linha", i + 1, "atualizada:")
-            print([str(valor) for valor in U[i]])
-
-        print("matriz U segundo pivo:")
-
-        for linha in U:
-            print([str(valor) for valor in linha])
-
-        print("matriz L segundo pivo:")
-
-        for linha in L:
-            print([str(valor) for valor in linha])
-
-        print("terceiro pivo")
-
-        pivo = U[2][2]
-
-        print("Terceiro pivo:", pivo)
-
-        if pivo == 0:
-            raise ValueError("Pivo zero.")
-
-        for i in range(3, n):
-
-            multiplicador = U[i][2] / pivo
-
-            L[i][2] = multiplicador
-
-            print("Multiplicador:", i + 1, "3=", multiplicador)
-
-            for j in range(2, n):
-                U[i][j] = U[i][j] - multiplicador * U[2][j]
-
-            print("Linha", i + 1, "atualizada:")
-            print([str(valor) for valor in U[i]])
-
-        print("matriz U terceiro pivo:")
-
-        for linha in U:
-            print([str(valor) for valor in linha])
-
-        print("matriz L terceiro pivo:")
-
-        for linha in L:
-            print([str(valor) for valor in linha])
-
-        print("quarto pivo")
-
-        pivo = U[3][3]
-
-        print("Quarto pivo:", pivo)
-
-        if pivo == 0:
-            raise ValueError("Pivo zero.")
-
-        for i in range(4, n):
-
-            multiplicador = U[i][3] / pivo
-
-            L[i][3] = multiplicador
-
-            print("Multiplicador m", i + 1, "4 =", multiplicador)
-
-            for j in range(3, n):
-                U[i][j] = U[i][j] - multiplicador * U[3][j]
-
-            print("Linha", i + 1, "atualizada:")
-            print([str(valor) for valor in U[i]])
+            for linha in L:
+                print([str(valor) for valor in linha])
 
         print("\nMATRIZ U FINAL:")
 

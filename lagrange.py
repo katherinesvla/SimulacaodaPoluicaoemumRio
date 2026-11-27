@@ -28,6 +28,13 @@ class Lagrange:
 
         pontos.sort()
 
+        for i in range(len(pontos) - 1):
+
+            if pontos[i][0] == pontos[i + 1][0]:
+                raise ValueError(
+                    "Os nos da interpolacao devem ser distintos."
+                )
+
         for i in range(len(pontos)):
 
             posicao = pontos[i][0]
@@ -77,10 +84,15 @@ class Lagrange:
         print("x1 =", x1)
         print("y1 =", round(y1, 6))
 
-        termo1 = y0 * (centro - x1) / (x0 - x1)
-        termo2 = y1 * (centro - x0) / (x1 - x0)
+        L0 = (centro - x1) / (x0 - x1)
+        L1 = (centro - x0) / (x1 - x0)
 
+        termo1 = y0 * L0
+        termo2 = y1 * L1
         poluicao_centro = termo1 + termo2
+
+        print("L0(centro) =", round(L0, 6))
+        print("L1(centro) =", round(L1, 6))
 
         print("Primeiro termo:", round(termo1, 6))
         print("Segundo termo:", round(termo2, 6))
